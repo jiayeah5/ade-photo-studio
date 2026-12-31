@@ -203,14 +203,21 @@ h2{margin:0}
 
 .empty-panel{margin-top:16px;padding:28px 20px;text-align:center;font-size:19px;line-height:1.65;color:var(--dim)}
 .empty-panel span{display:block}
-.works-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.works-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:20px}
+.works-status{font-size:25px;font-weight:900;line-height:1.6;color:var(--text)}
+.works-hint{margin:14px 0 0;font-size:19px;font-weight:700;line-height:1.6;color:var(--dim)}
+.session-title{margin:28px 0 0;font-size:21px;font-weight:900}
+.refresh-works-btn{margin-top:20px}
+.work-img{cursor:pointer;-webkit-touch-callout:default}
+.work-img:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 65%,transparent);outline-offset:2px}
+.img-failed{padding:36px 16px;text-align:center;font-size:20px;font-weight:900;line-height:1.6;color:var(--dim)}
 .photo-card{
   background:#fffdf8;border:1px solid #e6dbc4;color:#33291d;
   box-shadow:0 4px 14px rgba(59,42,26,.10);border-radius:8px;padding:8px;overflow:hidden;
 }
 @media (prefers-color-scheme:dark){.photo-card{background:#2c2318;border-color:#4d3d29;color:#f0e4cc}}
 .photo-card .thumb-btn{display:block;width:100%;padding:0;border:0;background:none}
-.photo-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block}
+.photo-card img{width:100%;height:auto;max-height:68vh;object-fit:contain;background:var(--pastel);border-radius:4px;display:block}
 .photo-card .meta{padding:12px 8px}
 .photo-card .label{margin:0;font-size:19px;font-weight:900;line-height:1.4;overflow-wrap:anywhere}
 .photo-card .sub{display:block;font-size:15px;font-weight:700;color:var(--dim)}
@@ -268,6 +275,7 @@ footer{margin-top:56px;text-align:center}
 }
 .viewer img{width:100%;flex:1;min-height:0;object-fit:contain}
 .viewer-alert{margin:0;padding-top:16px;text-align:center;font-size:19px;font-weight:900;line-height:1.6;color:#f5ead2}
+.viewer-hint{margin:0;padding-top:14px;text-align:center;font-size:20px;font-weight:900;line-height:1.6;color:#f5ead2}
 .viewer-actions{display:grid;gap:12px;padding-top:16px}
 .viewer-save{
   display:flex;align-items:center;justify-content:center;gap:8px;
@@ -307,11 +315,11 @@ footer{margin-top:56px;text-align:center}
   </header>
 
   <div class="works-btn-wrap">
-    <a class="btn-jade big-btn font-display" href="https://drive.google.com/drive/folders/1405XKiAk87Wg2nmv-EBg2PxTx7soHZTM" target="_blank" rel="noreferrer">
+    <button type="button" class="btn-jade big-btn font-display view-works-btn">
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 22H5a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect x="6" y="2" width="16" height="16" rx="2"/></svg>
       看我的作品 <span class="star" aria-hidden="true">✦</span>
-    </a>
-    <p class="hint"><span class="keep">點開後，</span><span class="keep">長按照片就能存到手機。</span></p>
+    </button>
+    <p class="hint"><span class="keep">不用登入，</span><span class="keep">點開就能在這裡看，</span><span class="keep">長按照片存到手機。</span></p>
   </div>
 
   <p id="notice" class="card notice hidden" role="status"></p>
@@ -377,30 +385,37 @@ footer{margin-top:56px;text-align:center}
       <span><span class="keep">照片收到了，</span><span class="keep">師傅每個整點出圖。</span></span>
       <span><span class="keep">下一個整點後，</span><span class="keep">點「看我的作品」</span><span class="keep">就能看到。</span></span>
     </p>
-    <a class="btn-jade big-btn font-display" href="https://drive.google.com/drive/folders/1405XKiAk87Wg2nmv-EBg2PxTx7soHZTM" target="_blank" rel="noreferrer">
+    <button type="button" class="btn-jade big-btn font-display view-works-btn">
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 22H5a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect x="6" y="2" width="16" height="16" rx="2"/></svg>
       看我的作品 <span class="star" aria-hidden="true">✦</span>
-    </a>
-    <p class="hint"><span class="keep">點開後，</span><span class="keep">長按照片就能存到手機。</span></p>
+    </button>
+    <p class="hint"><span class="keep">不用登入，</span><span class="keep">點開就能在這裡看，</span><span class="keep">長按照片存到手機。</span></p>
     <button id="againBtn" type="button" class="btn-soft again-btn font-display">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
       再變一張
     </button>
   </div>
 
-  <section aria-label="作品牆">
+  <section id="worksSection" aria-label="作品牆">
     <h2 class="font-display"><span class="step-tag"><span class="step-num" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>相館櫥窗</span></h2>
-    <div id="worksEmpty" class="card empty-panel">
-      <span>這裡先空著。</span>
-      <span><span class="keep">變好的作品，</span><span class="keep">點上面的「看我的作品」就能看。</span></span>
-      <span><span class="keep">自己玩存的圖，</span><span class="keep">也會放在這裡。</span></span>
+    <p class="works-hint"><span class="keep">不用登入帳號。</span><span class="keep">點照片可以放大看，</span><span class="keep">長按照片就能存到手機。</span></p>
+    <div id="worksStatus" class="card empty-panel works-status" role="status">
+      <span><span class="keep">點「看我的作品」，</span><span class="keep">變好的作品就會出現在這裡。</span></span>
     </div>
-    <div id="worksGrid" class="works-grid hidden"></div>
+    <div id="remoteWorksGrid" class="works-grid hidden"></div>
+    <button id="refreshWorksBtn" type="button" class="btn-soft again-btn font-display refresh-works-btn">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      重新看一次作品
+    </button>
+    <div id="sessionWorksWrap" class="hidden">
+      <p class="session-title font-display">這次送出和自己玩的圖</p>
+      <div id="worksGrid" class="works-grid"></div>
+    </div>
   </section>
 
   <section id="playSection" aria-label="自己玩，寫字和動態">
     <h2 class="font-display"><span class="step-tag"><span class="step-num" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.632a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg></span>自己玩（不用等）</span></h2>
-    <p class="play-desc"><span class="keep">在照片上寫大字、</span><span class="keep">加櫻花、煙火、泡泡等動態，</span><span class="keep">馬上存圖。</span><span class="keep">也可以點作品牆的圖，</span><span class="keep">選「拿來寫字玩」。</span></p>
+    <p class="play-desc"><span class="keep">在照片上寫大字、</span><span class="keep">加櫻花、煙火、泡泡等動態，</span><span class="keep">馬上存圖。</span><span class="keep">也可以點自己玩存的圖，</span><span class="keep">選「拿來寫字玩」。</span></p>
 
     <div id="playEmpty" class="card empty-panel">
       <span>先在上面選一張照片，</span>
@@ -451,13 +466,14 @@ footer{margin-top:56px;text-align:center}
     </button>
   </div>
   <img id="viewerImg" alt="作品放大圖">
+  <p id="viewerHint" class="viewer-hint hidden"><span class="keep">長按這張照片，</span><span class="keep">就能存到手機。</span></p>
   <p id="viewerAlert" class="viewer-alert hidden" role="alert"><span class="keep">確定要刪掉這張嗎？</span><span class="keep">再按一次紅色按鈕，</span><span class="keep">就會刪掉。</span></p>
   <div class="viewer-actions">
     <button id="viewerSave" type="button" class="btn-lacquer viewer-save">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
       存到手機
     </button>
-    <div class="viewer-two">
+    <div id="viewerTwo" class="viewer-two">
       <button id="viewerPlay" type="button" class="viewer-play">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.632a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
         拿來寫字玩
@@ -469,7 +485,7 @@ footer{margin-top:56px;text-align:center}
 
 <script>
 "use strict";
-var WORKS_ALBUM_URL = "https://drive.google.com/drive/folders/1405XKiAk87Wg2nmv-EBg2PxTx7soHZTM";
+var BRIDGE_URL = "https://script.google.com/macros/s/AKfycbzLAqr3og3wbQMj3x2VwcS-jaXHaqHW6ZQP4jXUTofFAA8ZpVbQLetrIhJTjVnZOZ6i/exec";
 var WORKS_MAX = 12;
 
 var STYLES = [
@@ -503,7 +519,7 @@ function esc(s) {
   });
 }
 
-/* ---------- 作品牆（僅本次瀏覽，重新整理即清空；成品在 Drive 櫥窗） ---------- */
+/* ---------- 作品牆（成品由橋接清單載入；送出／自己玩的圖僅本次瀏覽） ---------- */
 function shrinkDataUrl(dataUrl) {
   return new Promise(function (resolve) {
     var img = new Image();
@@ -525,30 +541,139 @@ function shrinkDataUrl(dataUrl) {
 }
 
 var works = [];
+var remoteWorks = [];
+var worksState = "idle"; /* idle | loading | loaded | error */
+var worksLoading = false;
 var viewerWork = null;
 var confirmingDelete = false;
 var confirmTimer = null;
 
+function thumbUrl(id, size) {
+  return "https://drive.google.com/thumbnail?id=" + encodeURIComponent(id) + "&sz=w" + size;
+}
+function formatWorkTime(time) {
+  if (!time) return "";
+  var d = new Date(time);
+  if (isNaN(d.getTime())) return String(time);
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " +
+    pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+var SAVE_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>';
+
+function renderWorksStatus() {
+  var el = $("worksStatus");
+  var text = "";
+  if (worksState === "loading") text = "作品載入中…";
+  else if (worksState === "error") text = "作品暫時看不到，請稍後再試";
+  else if (worksState === "loaded" && remoteWorks.length === 0) text = "還沒有作品，送一張照片試試";
+  else if (worksState === "idle") text = "點「看我的作品」，變好的作品就會出現在這裡。";
+  el.textContent = text;
+  el.classList.toggle("hidden", !text);
+  el.setAttribute("role", worksState === "error" ? "alert" : "status");
+}
+
+function renderRemoteWorks() {
+  var grid = $("remoteWorksGrid");
+  grid.classList.toggle("hidden", remoteWorks.length === 0);
+  grid.innerHTML = remoteWorks.map(function (w) {
+    var when = formatWorkTime(w.time);
+    return '<article class="photo-card">' +
+      '<img class="work-img" src="' + thumbUrl(w.id, 800) + '" alt="' + esc(w.label) + '" loading="lazy" referrerpolicy="no-referrer" tabindex="0" role="button" data-remote-view="' + esc(w.id) + '" aria-label="放大看' + esc(w.label) + '">' +
+      '<div class="meta"><p class="label">' + esc(w.label) +
+      (when ? '<span class="sub">' + esc(when) + '</span>' : "") +
+      '<span class="sub">點照片放大，長按存到手機</span></p>' +
+      '<button type="button" class="btn-jade save-small" data-remote-save="' + esc(w.id) + '">' +
+      SAVE_ICON + '存到手機</button></div></article>';
+  }).join("");
+  grid.querySelectorAll("[data-remote-view]").forEach(function (img) {
+    function open() {
+      var w = remoteWorks.find(function (x) { return x.id === img.getAttribute("data-remote-view"); });
+      if (w) openViewer(w);
+    }
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+    img.addEventListener("error", function () {
+      var failed = document.createElement("div");
+      failed.className = "img-failed";
+      failed.textContent = "這張照片暫時看不到，請稍後再試";
+      img.replaceWith(failed);
+    }, { once: true });
+  });
+  grid.querySelectorAll("[data-remote-save]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var w = remoteWorks.find(function (x) { return x.id === btn.getAttribute("data-remote-save"); });
+      if (w) saveRemoteWork(w);
+    });
+  });
+}
+
+function loadWorks() {
+  if (worksLoading) return;
+  worksLoading = true;
+  worksState = "loading";
+  renderWorksStatus();
+  $("refreshWorksBtn").disabled = true;
+  var controller = window.AbortController ? new AbortController() : null;
+  var timer = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
+  fetch(BRIDGE_URL + "?list=1", controller ? { signal: controller.signal } : undefined)
+    .then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    })
+    .then(function (data) {
+      if (!data || data.ok !== true || !Array.isArray(data.files)) throw new Error("bad list");
+      remoteWorks = data.files.filter(function (f) {
+        return f && /^[A-Za-z0-9_-]+$/.test(String(f.id || ""));
+      }).map(function (f) {
+        return {
+          id: String(f.id), kind: "remote",
+          label: String(f.name || "我的作品"), time: f.time || ""
+        };
+      });
+      worksState = "loaded";
+    })
+    .catch(function () { worksState = "error"; })
+    .then(function () {
+      if (timer) clearTimeout(timer);
+      worksLoading = false;
+      $("refreshWorksBtn").disabled = false;
+      renderRemoteWorks();
+      renderWorksStatus();
+    });
+}
+function showWorks() {
+  loadWorks();
+  $("worksSection").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+document.querySelectorAll(".view-works-btn").forEach(function (btn) {
+  btn.addEventListener("click", showWorks);
+});
+$("refreshWorksBtn").addEventListener("click", loadWorks);
+
 function renderWorks() {
   var grid = $("worksGrid");
-  $("worksEmpty").classList.toggle("hidden", works.length > 0);
-  grid.classList.toggle("hidden", works.length === 0);
-  grid.innerHTML = works.map(function (w, i) {
+  $("sessionWorksWrap").classList.toggle("hidden", works.length === 0);
+  grid.innerHTML = works.map(function (w) {
     var sub = "";
     if (w.prompt) sub += '<span class="sub">「' + esc(w.prompt) + '」</span>';
     if (w.kind === "sent") sub += '<span class="sub">成品在「看我的作品」裡</span>';
-    return '<article class="photo-card" style="transform:rotate(' + (i % 2 === 0 ? -0.7 : 0.7) + 'deg)">' +
-      '<button type="button" class="thumb-btn" data-view="' + esc(w.id) + '" aria-label="放大看' + esc(w.label) + '作品">' +
-      '<img src="' + w.dataUrl + '" alt="' + esc(w.label) + '照片" loading="lazy"></button>' +
+    return '<article class="photo-card">' +
+      '<img class="work-img" src="' + w.dataUrl + '" alt="' + esc(w.label) + '照片" loading="lazy" tabindex="0" role="button" data-view="' + esc(w.id) + '" aria-label="放大看' + esc(w.label) + '作品">' +
       '<div class="meta"><p class="label">' + esc(w.label) + sub + '</p>' +
       '<button type="button" class="btn-jade save-small" data-save="' + esc(w.id) + '">' +
-      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>' +
-      '存到手機</button></div></article>';
+      SAVE_ICON + '存到手機</button></div></article>';
   }).join("");
-  grid.querySelectorAll("[data-view]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var w = works.find(function (x) { return x.id === btn.getAttribute("data-view"); });
+  grid.querySelectorAll("[data-view]").forEach(function (img) {
+    function open() {
+      var w = works.find(function (x) { return x.id === img.getAttribute("data-view"); });
       if (w) openViewer(w);
+    }
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
     });
   });
   grid.querySelectorAll("[data-save]").forEach(function (btn) {
@@ -557,6 +682,7 @@ function renderWorks() {
       if (w) downloadUrl(w.dataUrl, "阿德相館-" + w.label + ".jpg");
     });
   });
+  renderWorksStatus();
 }
 function addSessionWork(kind, label, prompt, dataUrl) {
   return shrinkDataUrl(dataUrl).then(function (small) {
@@ -575,6 +701,22 @@ function downloadUrl(url, filename) {
   document.body.appendChild(a);
   a.click();
   a.remove();
+}
+function saveRemoteWork(w) {
+  var name = String(w.label || "我的作品").replace(/[\\/:*?"<>|]/g, "");
+  if (!/\.(jpe?g|png|webp)$/i.test(name)) name += ".jpg";
+  fetch(thumbUrl(w.id, 1600)).then(function (r) {
+    if (!r.ok) throw new Error("http " + r.status);
+    return r.blob();
+  }).then(function (blob) {
+    var obj = URL.createObjectURL(blob);
+    downloadUrl(obj, name);
+    setTimeout(function () { URL.revokeObjectURL(obj); }, 4000);
+  }).catch(function () {
+    /* 存不了就回到長按：放大圖裡有提示，作品牆上方也有寫 */
+    setNotice("這張存不下來，長按照片就能存到手機。");
+    $("worksSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 /* ---------- 放大看 / 刪除兩次確認 ---------- */
@@ -605,8 +747,11 @@ function armDeleteConfirm() {
 function openViewer(w) {
   viewerWork = w;
   cancelDeleteConfirm();
+  var isRemote = w.kind === "remote";
   $("viewerTitle").textContent = w.label;
-  $("viewerImg").src = w.dataUrl;
+  $("viewerImg").src = isRemote ? thumbUrl(w.id, 1600) : w.dataUrl;
+  $("viewerTwo").classList.toggle("hidden", isRemote);
+  $("viewerHint").classList.toggle("hidden", !isRemote);
   $("viewerImg").alt = w.label + "成品放大圖";
   $("viewer").setAttribute("aria-label", w.label + "作品放大圖");
   $("viewer").classList.remove("hidden");
@@ -623,16 +768,18 @@ $("viewer").addEventListener("click", function (e) {
   if (confirmingDelete && !e.target.closest("[data-delete-btn]")) cancelDeleteConfirm();
 });
 $("viewerSave").addEventListener("click", function () {
-  if (viewerWork) downloadUrl(viewerWork.dataUrl, "阿德相館-" + viewerWork.label + ".jpg");
+  if (!viewerWork) return;
+  if (viewerWork.kind === "remote") saveRemoteWork(viewerWork);
+  else downloadUrl(viewerWork.dataUrl, "阿德相館-" + viewerWork.label + ".jpg");
 });
 $("viewerPlay").addEventListener("click", function () {
-  if (!viewerWork) return;
+  if (!viewerWork || !viewerWork.dataUrl) return;
   setPlaySrc(viewerWork.dataUrl);
   closeViewer();
   setTimeout(function () { $("playSection").scrollIntoView({ behavior: "smooth" }); }, 200);
 });
 $("viewerDelete").addEventListener("click", function () {
-  if (!viewerWork) return;
+  if (!viewerWork || viewerWork.kind === "remote") return;
   if (confirmingDelete) {
     var id = viewerWork.id;
     works = works.filter(function (w) { return w.id !== id; });
@@ -727,8 +874,6 @@ function renderStyles() {
 }
 
 /* ---------- 送出（Google Apps Script 橋接） ---------- */
-var BRIDGE_URL = "https://script.google.com/macros/s/AKfycbzLAqr3og3wbQMj3x2VwcS-jaXHaqHW6ZQP4jXUTofFAA8ZpVbQLetrIhJTjVnZOZ6i/exec";
-
 function renderSubmit() {
   var sent = sendState === "sent";
   $("submitArea").classList.toggle("hidden", sent);

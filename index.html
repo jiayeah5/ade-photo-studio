@@ -294,6 +294,103 @@ footer{margin-top:56px;text-align:center}
   animation:confirm-pulse 1.1s ease-out infinite;white-space:normal;line-height:1.35;
 }
 @keyframes confirm-pulse{0%,100%{box-shadow:0 0 0 0 rgba(178,58,46,.55)}50%{box-shadow:0 0 0 7px rgba(178,58,46,0)}}
+/* 手機緊湊版：字小一級、區塊拉近，第一屏就看到作品與選照片 */
+:root{--radius:20px}
+body{font-size:17px;line-height:1.5}
+main{max-width:560px;padding:0 14px 20px}
+.hero-wrap{margin:0 -14px}
+.hero-art{height:128px;object-fit:cover;object-position:center 36%}
+header{padding-bottom:2px}
+.signboard{width:80%;max-width:384px;margin-top:-36px;border-radius:22px;padding:18px 12px 16px}
+.signboard h1{font-size:37px;letter-spacing:.16em;text-indent:.16em}
+.signboard-camera{top:-18px;width:46px;height:38px;border-radius:999px 999px 12px 12px}
+.signboard-camera svg{width:22px;height:22px}
+.seal{right:-10px;bottom:-14px;width:30px;height:30px;font-size:17px}
+.subtitle{margin-top:13px;font-size:17px;line-height:1.5}
+.works-btn-wrap{margin-top:14px}
+.big-btn{min-height:66px;gap:9px;padding:10px 20px;font-size:25px;letter-spacing:.03em}
+.big-btn svg{width:28px;height:28px}
+.hint{margin-top:8px;font-size:15px;line-height:1.55}
+.notice{margin-top:14px;padding:12px 16px;font-size:16px;line-height:1.55}
+section{margin-top:28px;scroll-margin-top:14px}
+section.first{margin-top:20px}
+.step-tag{gap:8px;padding:6px 18px 6px 8px;font-size:20px}
+.step-num{width:30px;height:30px;font-size:18px}
+.step-num svg{width:17px;height:17px}
+.spark{margin-left:6px;font-size:18px}
+.pick-dashed{min-height:128px;margin-top:12px;padding:18px 20px;gap:7px;border-radius:26px}
+.icon-disc{width:38px;height:38px;font-size:19px}
+.pick-dashed .icon-disc{width:54px;height:54px}
+.pick-dashed .icon-disc svg{width:30px;height:30px}
+.pick-title{font-size:21px}
+.pick-sub{font-size:15px}
+.soft-pill{min-height:54px;gap:7px;font-size:18px}
+.soft-pill svg{width:22px;height:22px}
+.mt-3{margin-top:10px}
+.photo-preview{margin-top:12px;max-height:42vh}
+.two-col{gap:10px;margin-top:10px}
+.style-grid{gap:10px;margin-top:12px}
+.style-btn{min-height:62px;border-radius:22px;padding:7px;font-size:18px}
+.field-label{margin-top:16px;font-size:17px}
+.field-label .dim{font-size:15px}
+.text-input{min-height:54px;margin-top:7px;padding:9px 20px;font-size:18px}
+.submit-wrap{margin-top:22px}
+.hourly-hint{margin-bottom:10px;font-size:17px;line-height:1.55}
+.submit-note{margin-top:8px;font-size:15px;line-height:1.55}
+.sent-panel{margin-top:24px;padding:20px 16px}
+.sent-emoji{font-size:38px}
+.sent-text{margin-top:9px;font-size:21px;line-height:1.55}
+.sent-panel .big-btn{margin-top:16px}
+.again-btn{min-height:60px;margin-top:12px;gap:9px;padding:9px 20px;font-size:20px}
+.again-btn svg{width:25px;height:25px}
+.stuck-panel{margin-top:24px;padding:16px;font-size:21px;line-height:1.55}
+.empty-panel{margin-top:12px;padding:20px 16px;font-size:16px;line-height:1.6}
+.works-grid{gap:10px;margin-top:14px}
+.works-notice{margin-top:12px;padding:14px;font-size:22px}
+.works-status{font-size:19px;line-height:1.55}
+.works-hint{margin-top:10px;font-size:15px;line-height:1.55}
+.session-title{margin-top:20px;font-size:18px}
+.refresh-works-btn{margin-top:14px}
+.img-failed{padding:24px 12px;font-size:16px;line-height:1.55}
+.photo-card .label{font-size:15px;line-height:1.4}
+.photo-card .sub{font-size:13px}
+.play-desc{font-size:15px;line-height:1.6}
+#playCanvas{margin-top:12px}
+.play-input{font-size:21px;padding:9px 18px}
+.group-label{margin-top:14px;font-size:17px}
+.color-row{gap:10px}
+.color-dot{width:50px;height:50px;min-height:50px}
+.pos-btn{min-height:54px;font-size:18px}
+.three-col{gap:10px}
+.tile-btn{min-height:78px;gap:5px;padding:7px 4px;font-size:15px}
+.tile-btn .tile-emoji{font-size:25px}
+.save-play-btn{min-height:62px;margin-top:18px;gap:9px;padding:9px 20px;font-size:20px}
+.save-play-btn svg{width:25px;height:25px}
+.sound-title{margin-top:20px;gap:7px;font-size:17px}
+footer{margin-top:36px}
+.ornament{gap:10px;font-size:16px;margin-bottom:9px}
+.footer-text{font-size:16px;line-height:1.6}
+.footer-wrap{margin:6px -14px -20px}
+.footer-art{height:150px;object-fit:cover;object-position:center 72%}
+.viewer{padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.viewer-title{font-size:19px}
+.viewer-date{font-size:14px}
+.viewer-close{width:48px;height:48px;min-height:48px}
+.viewer-close svg{width:26px;height:26px}
+.viewer-alert{padding-top:12px;font-size:16px}
+.viewer-hint{padding-top:10px;font-size:17px}
+.viewer-actions{gap:10px;padding-top:12px}
+.viewer-save{min-height:58px;font-size:21px}
+.viewer-two{gap:10px}
+.viewer-close-btn,.viewer-play,.viewer-delete{min-height:54px;font-size:19px}
+@media(min-width:640px){
+  main{padding:0 18px 24px}
+  .hero-wrap{margin:0 -18px}
+  .hero-art{height:152px}
+  .signboard{margin-top:-42px}
+  .works-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+  .footer-wrap{margin:6px -18px -24px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .sent-emoji,.viewer-delete.confirming{animation:none}

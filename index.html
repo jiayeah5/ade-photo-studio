@@ -198,7 +198,7 @@ h2{margin:0}
   width:100%;min-height:80px;margin-top:16px;border-radius:999px;padding:10px 24px;
   font-size:25px;font-weight:900;
 }
-.stuck-panel{margin-top:36px;padding:20px;text-align:center;font-size:21px;font-weight:900;line-height:1.6}
+.stuck-panel{margin-top:36px;padding:20px;text-align:center;font-size:26px;font-weight:900;line-height:1.6}
 .stuck-panel span{display:block}
 
 .empty-panel{margin-top:16px;padding:28px 20px;text-align:center;font-size:19px;line-height:1.65;color:var(--dim)}
@@ -360,7 +360,7 @@ footer{margin-top:56px;text-align:center}
 
   <div id="submitArea" class="submit-wrap">
     <p id="stuckPanel" class="card stuck-panel hidden" role="alert" style="margin-top:0;margin-bottom:20px">
-      <span>好像還沒送出去。</span>
+      <span>送不出去，請再試一次。</span>
       <span><span class="keep">請再按一次</span><span class="keep">下面的「開始變圖」。</span></span>
     </p>
     <p class="hourly-hint"><span class="keep">每個整點出圖，</span><span class="keep">其他時間送出</span><span class="keep">要稍等到下一個整點</span></p>
@@ -387,19 +387,6 @@ footer{margin-top:56px;text-align:center}
       再變一張
     </button>
   </div>
-
-  <!-- 橋接表單（隱藏）：照片＋需求寄到師傅信箱，爸爸不跳頁 -->
-  <form id="bridgeForm" class="hidden" action="https://formsubmit.co/jiayeah@muse.ai" method="POST" enctype="multipart/form-data" target="ade-bridge-frame" aria-hidden="true">
-    <input type="hidden" name="_subject" value="阿德相館變圖請求">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="source" value="ade-photo-studio">
-    <input id="bridgeStyle" type="hidden" name="style" value="">
-    <input id="bridgeRequest" type="hidden" name="request" value="">
-    <input id="bridgeFile" type="file" name="photo" accept="image/jpeg">
-    <input type="text" name="_honey" value="" tabindex="-1" autocomplete="off">
-  </form>
-  <iframe id="bridgeFrame" class="hidden" name="ade-bridge-frame" title="變圖送出" aria-hidden="true" tabindex="-1"></iframe>
 
   <section aria-label="作品牆">
     <h2 class="font-display"><span class="step-tag"><span class="step-num" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>相館櫥窗</span></h2>
@@ -739,10 +726,8 @@ function renderStyles() {
   });
 }
 
-/* ---------- 送出（橋接表單） ---------- */
-var expectingBridgeLoad = false;
-var bridgeTimer = null;
-var pendingSubmission = null;
+/* ---------- 送出（Google Apps Script 橋接） ---------- */
+var BRIDGE_URL = "https://script.google.com/macros/s/AKfycbzLAqr3og3wbQMj3x2VwcS-jaXHaqHW6ZQP4jXUTofFAA8ZpVbQLetrIhJTjVnZOZ6i/exec";
 
 function renderSubmit() {
   var sent = sendState === "sent";
@@ -751,7 +736,7 @@ function renderSubmit() {
   $("stuckPanel").classList.toggle("hidden", sendState !== "stuck");
   var btn = $("submitBtn");
   btn.disabled = !photo || sendState === "sending";
-  $("submitLabel").textContent = sendState === "sending" ? "送出中…" : "開始變圖";
+  $("submitLabel").textContent = sendState === "sending" ? "處理中…" : "開始變圖";
   var note = $("submitNote");
   if (!photo) {
     note.innerHTML = '<span class="keep">先在上面選一張照片，</span><span class="keep">這個按鈕就會亮起來。</span>';
@@ -764,57 +749,38 @@ function renderSubmit() {
 
 $("submitBtn").addEventListener("click", function () {
   if (!photo || sendState === "sending") return;
-  var bin = atob(photo.dataBase64);
-  var bytes = new Uint8Array(bin.length);
-  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  var file = new File([bytes], "ade-photo.jpg", { type: "image/jpeg" });
   var styleObj = STYLES.find(function (s) { return s.key === selectedStyle; });
   var label = styleObj ? styleObj.label : selectedStyle;
   var requestText = $("promptInput").value.trim();
-  pendingSubmission = { dataUrl: photo.dataUrl, styleLabel: label, prompt: requestText };
+  var pending = { dataUrl: photo.dataUrl, styleLabel: label, prompt: requestText };
 
-  var form = $("bridgeForm");
-  var fileInput = $("bridgeFile");
-  try {
-    var dt = new DataTransfer();
-    dt.items.add(file);
-    fileInput.files = dt.files;
-  } catch (e) {
-    sendState = "stuck";
-    renderSubmit();
-    return;
-  }
-  $("bridgeStyle").value = label;
-  $("bridgeRequest").value = requestText || "（沒有另外寫）";
-  expectingBridgeLoad = true;
   sendState = "sending";
   setNotice("");
   renderSubmit();
-  form.submit();
-  if (bridgeTimer) clearTimeout(bridgeTimer);
-  bridgeTimer = setTimeout(function () {
-    if (expectingBridgeLoad) {
-      expectingBridgeLoad = false;
-      sendState = "stuck";
-      renderSubmit();
-    }
-  }, 25000);
-});
-
-$("bridgeFrame").addEventListener("load", function () {
-  if (!expectingBridgeLoad) return;
-  expectingBridgeLoad = false;
-  if (bridgeTimer) clearTimeout(bridgeTimer);
-  sendState = "sent";
-  renderSubmit();
-  var pending = pendingSubmission;
-  pendingSubmission = null;
-  if (pending) {
+  /* no-cors 讀不到回應，fetch resolve 即視為送出 */
+  fetch(BRIDGE_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({
+      style: label,
+      request: requestText,
+      photoBase64: photo.dataBase64
+    })
+  }).then(function () {
+    sendState = "sent";
+    renderSubmit();
     addSessionWork("sent", pending.styleLabel + "・已送出", pending.prompt, pending.dataUrl);
-  }
-  setTimeout(function () {
-    $("sentPanel").scrollIntoView({ behavior: "smooth", block: "center" });
-  }, 200);
+    setTimeout(function () {
+      $("sentPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 200);
+  }).catch(function () {
+    sendState = "stuck";
+    renderSubmit();
+    setTimeout(function () {
+      $("stuckPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 200);
+  });
 });
 
 $("againBtn").addEventListener("click", function () {
